@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Bunny Gift</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: pink;
+      font-family: "Comic Sans MS", cursive;
+      text-align: center;
+    }
+    .bunny {
+      font-size: 120px;
+    }
+    .flower {
+      font-size: 60px;
+      margin-left: -20px;
+    }
+    .buttons {
+      margin-top: 30px;
+    }
+    button {
+      font-size: 20px;
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .accept {
+      background: #ff4da6;
+      color: white;
+    }
+    .decline {
+      background: #444;
+      color: white;
+      position: absolute;
+    }
+    .message {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      color: red;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="bunny">🐰<span class="flower">🌸</span></div>
+  <h2>Will you accept this flower?</h2>
+  
+  <div class="buttons">
+    <button class="accept">Accept 💖</button>
+    <button class="decline">Decline ❌</button>
+  </div>
+
+  <div class="message">Yay! You made the bunny super happy! 🥰🐇🌸</div>
+
+  <script>
+    const acceptBtn = document.querySelector('.accept');
+    const declineBtn = document.querySelector('.decline');
+    const message = document.querySelector('.message');
+
+    acceptBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+    });
+
+    declineBtn.addEventListener('mouseover', () => {
+      const x = Math.floor(Math.random() * (window.innerWidth - 100));
+      const y = Math.floor(Math.random() * (window.innerHeight - 100));
+      declineBtn.style.left = `${x}px`;
+      declineBtn.style.top = `${y}px`;
+    });
+  </script>
+</body>
+</html>
